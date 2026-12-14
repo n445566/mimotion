@@ -13,6 +13,14 @@
     - https://bs.yanwan.store/run4/ 验证码001或998
 - 如无法刷步数同步到支付宝等，建议重新注册一个新的。
 
+## 新注册账号使用方法
+
+由于新注册账号没有绑定过手环，会导致华米拦截向微信同步步数，此时你需要做的就是绑定一次小米1-7代任意手环即可。如果没有可以参考以下步骤：
+- 前往 `https://bs.yanwan.store/run4/` 网站执行一次步数同步
+- 该网站会自动为你账号绑定一个虚拟设备（感谢该建站大佬）
+- 你可以在你 Zepp Life 中看到这个虚拟的设备
+- 然后按照以下步骤进行配置即可成功同步了
+
 ### 如果觉得好用，请给一个免费的[star](https://github.com/TonyJiangWJ/mimotion/)吧
 
 ## Github Actions 部署指南
@@ -79,6 +87,8 @@
     "PUSH_WECHAT_WEBHOOK_KEY": "",
     "TELEGRAM_BOT_TOKEN": "",
     "TELEGRAM_CHAT_ID": "",
+    "DINGTALK_WEBHOOK": "",
+    "DINGTALK_SECRET": "",
     "SLEEP_GAP": "5",
     "USE_CONCURRENT": "False"
   }
@@ -96,6 +106,8 @@
   | PUSH_PLUS_MAX           | 设置pushplus最大推送账号详情数，默认为30，超过30个账号将只推送概要信息：多少个成功多少个失败。因为数量太多会导致内容过长无法推送。具体最大值请自行调试                              |
   | TELEGRAM_BOT_TOKEN      | 设置telegram机器人的token，同时需要配置TELEGRAM_CHAT_ID，否则不会执行推送                                                            |
   | TELEGRAM_CHAT_ID        | 设置telegram的chatId，需要同时配置TELEGRAM_BOT_TOKEN，否则无法执行推送。关于这两个值如何获取，请前往官网查看。                                        |
+  | DINGTALK_WEBHOOK        | 钉钉群机器人的webhook地址（https://oapi.dingtalk.com/robot/send?access_token=xxx），也可以只填access_token                                                   |
+  | DINGTALK_SECRET         | 钉钉机器人加签密钥（SEC开头的字符串）。安全设置选择"加签"时需填写，程序会自动计算timestamp和sign；如未开启加签则留空                                                    |
   | SLEEP_GAP               | 多账号执行间隔，单位秒，如果账号比较多可以设置的短一点，默认为5秒                                                                              |
   | USE_CONCURRENT          | 是否使用多线程，实验性功能，未测试是否有效。账号多的可以试试，将它设置为True即可，启用后 `SLEEP_GAP` 将不再生效                                               |
 
@@ -237,3 +249,35 @@
   北京时间: '37 9,12,15,18,20,22 * * *'
   next exec time: UTC(14:37) 北京时间(22:37)
   ```
+
+## 本地开发
+
+复制 `.env.example` 文件为 `.env`，并在 `.env` 中填入你的配置信息
+```shell
+cp .env.example .env
+```
+**注意**：`.env` 文件已添加到 .gitignore 中，请不要推送到代码仓库中以免造成数据泄露
+
+创建 python 虚拟环境
+```shell
+python3 -m venv venv
+```
+
+激活虚拟环境
+```shell
+# Windows
+./venv/Script/Activate
+
+# Linux
+source ./venv/bin/activate
+```
+
+安装依赖
+```shell
+pip install -r requirements.txt
+```
+
+执行脚本修改步数
+```shell
+python3 main.py
+```
